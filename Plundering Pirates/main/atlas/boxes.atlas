@@ -1,0 +1,24 @@
+images {
+  image: "/main/images/boxes/box 1.png"
+}
+images {
+  image: "/main/images/boxes/box 2.png"
+}
+images {
+  image: "/main/images/boxes/box 3.png"
+}
+images {
+  image: "/main/images/boxes/box 4.png"
+}
+images {
+  image: "/main/images/boxes/upgrade 1 panel.png"
+}
+images {
+  image: "/main/images/boxes/upgrade 2 panel.png"
+}
+images {
+  image: "/main/images/boxes/upgrade 3 panel.png"
+}
+margin: 0
+extrude_borders: 0
+inner_padding: 0

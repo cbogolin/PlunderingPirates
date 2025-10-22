@@ -1,0 +1,18 @@
+images {
+  image: "/main/images/background.png"
+}
+images {
+  image: "/main/images/title.png"
+}
+images {
+  image: "/main/images/buttons/tutorial screen.png"
+}
+images {
+  image: "/main/images/blank screen.png"
+}
+images {
+  image: "/main/images/hide.png"
+}
+margin: 0
+extrude_borders: 0
+inner_padding: 0

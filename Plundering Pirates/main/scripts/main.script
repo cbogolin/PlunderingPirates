@@ -1,0 +1,91 @@
+function init(self)
+	-- Add initialization code here
+	-- Remove this function if not needed
+	print("Game Began")
+	
+	msg.post("#title music","play_sound")
+	
+	msg.post(".","acquire_input_focus")
+	msg.post("next UI","disable")
+	msg.post("play UI","disable")
+	msg.post("menu UI","disable")
+	coinsNum = 0
+	crewMembers = 0
+	equipmentScore = 0
+	pirateKings = 0
+	
+	local my_file_path = sys.get_save_file("my_game", "my_file")
+	local my_table = sys.load(my_file_path)
+	if not next(my_table) then
+		print("empty table")
+		
+	else
+		if (my_table[1] ~= nil) then
+			coinsNum = my_table[1]			
+		end
+		if (my_table[2] ~= nil) then
+			crewMembers = my_table[2]			
+		end
+		if (my_table[3] ~= nil) then
+			equipmentScore = my_table[3]			
+		end
+		if (my_table[4] ~= nil) then
+			pirateKings = my_table[4]			
+		end
+		print(coinsNum)
+		print(crewMembers)
+		print(equipmentScore)
+		print(pirateKings)
+	end
+	
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Remove this function if not needed
+	
+end
+
+function update(self, dt)
+	-- Add update code here
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	-- Add message-handling code here
+	-- Remove this function if not needed
+-- 	if (message_id == hash("done")) then
+-- 		go.set("#background","tint.w", 1.0)
+-- 	end
+	
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here
+	-- Remove this function if not needed
+ 	if (action_id == hash("pay") and action.released) then
+
+		local my_table = {}
+		table.insert(my_table, coinsNum)
+		table.insert(my_table, crewMembers)
+		table.insert(my_table, equipmentScore)
+		table.insert(my_table, pirateKings)
+		
+		local my_file_path = sys.get_save_file("my_game", "my_file")
+		if not sys.save(my_file_path, my_table) then
+			-- Alert user that the data could not be saved
+			print("save not successful")
+		else
+			print("save successful")
+			print(my_file_path)
+		end
+		
+		msg.post("@system:","exit", {code = 0})
+ 	end
+	
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Remove this function if not needed
+end

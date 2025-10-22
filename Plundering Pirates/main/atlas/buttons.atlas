@@ -1,0 +1,39 @@
+images {
+  image: "/main/images/buttons/start button.png"
+}
+images {
+  image: "/main/images/buttons/exit button.png"
+}
+images {
+  image: "/main/images/buttons/blank button.png"
+}
+images {
+  image: "/main/images/buttons/play button.png"
+}
+images {
+  image: "/main/images/buttons/menu button.png"
+}
+images {
+  image: "/main/images/buttons/coin.png"
+}
+images {
+  image: "/main/images/buttons/upgrade 1 button.png"
+}
+images {
+  image: "/main/images/buttons/save button.png"
+}
+images {
+  image: "/main/images/buttons/back button.png"
+}
+images {
+  image: "/main/images/buttons/quit button.png"
+}
+images {
+  image: "/main/images/buttons/upgrade 2 button.png"
+}
+images {
+  image: "/main/images/buttons/upgrade 3 button.png"
+}
+margin: 1
+extrude_borders: 0
+inner_padding: 0

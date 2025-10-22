@@ -1,0 +1,191 @@
+function init(self)
+	-- Add initialization code here
+	-- Remove this function if not needed
+
+	totalText = gui.get_node("totalText")
+	upgrade1Text = gui.get_node("crew members")
+	upgrade2Text = gui.get_node("equipment score")
+	upgrade3Text = gui.get_node("pirate king")
+	winText = gui.get_node("win text")
+	--string = "" .. coinsNum
+	menu = gui.get_node("Menu Button")
+	upgrade1 = gui.get_node("Upgrade 1")
+	upgrade2 = gui.get_node("Upgrade 2")
+	upgrade3 = gui.get_node("Upgrade 3")
+	coin = gui.get_node("Coin")
+	coinfx = gui.get_node("coinfx")
+	timer = 0
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	-- Add update code here
+	-- Remove this function if not needed
+	timer = timer + 1
+	if (timer >= 60) then
+		coinsNum = coinsNum + crewMembers + (100*pirateKings)
+		timer = timer - 60	
+	end
+	string = "" .. coinsNum
+	gui.set_text(totalText, string)
+	string = "" .. crewMembers
+	gui.set_text(upgrade1Text, string)
+	string = "" .. equipmentScore
+	gui.set_text(upgrade2Text, string)
+	string = "" .. pirateKings
+	gui.set_text(upgrade3Text, string)
+ 
+end
+
+function on_message(self, message_id, message, sender)
+	-- Add message-handling code here
+	-- Remove this function if not needed
+	if (message_id == hash"Play pressed")then
+		msg.post(".","acquire_input_focus")
+		msg.post(".","enable")
+		--gui.set_text(totalText,string)
+	end
+	if (message_id == hash("Back pressed")) then
+		print ("message received")
+		msg.post(".","acquire_input_focus")
+		msg.post(".","enable")
+	end
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here
+	-- Remove this function if not needed
+	
+	local color = vmath.vector4(1,1,1,1)
+	local scale = vmath.vector3(1.5,1.5,1)
+	
+	
+	
+	if (action_id == hash('click')) then
+		if (action.pressed == true) then --when left click is pressed but not released yet
+			
+			--Coin
+			if (gui.pick_node(coin,action.x,action.y)) then
+				color.x, color.y, color.z = 0.8 , 0.8, 0.8
+				scale.x = 1.4
+				scale.y = 1.4
+				gui.set_color(coin, color)
+				gui.set_scale(coin, scale)
+			end
+			
+			--Menu Button
+			if (gui.pick_node(menu,action.x,action.y)) then
+				color.x, color.y, color.z = 0.8 , 0.8, 0.8
+				scale.x = .9
+				scale.y = .9
+				gui.set_color(menu, color)
+				gui.set_scale(menu, scale)
+			end
+			
+			--Crew Upgrade Button
+			if (gui.pick_node(upgrade1,action.x,action.y)  and coinsNum >= 100) then
+				color.x, color.y, color.z = 0.8 , 0.8, 0.8
+				scale.x = .9
+				scale.y = .9
+				gui.set_color(upgrade1, color)
+				gui.set_scale(upgrade1, scale)
+			end
+			
+			--Equipment Upgrade Button
+			if (gui.pick_node(upgrade2,action.x,action.y)  and coinsNum >= 500) then
+				color.x, color.y, color.z = 0.8 , 0.8, 0.8
+				scale.x = .9
+				scale.y = .9
+				gui.set_color(upgrade2, color)
+				gui.set_scale(upgrade2, scale)
+			end
+			
+			--Pirate King Upgrade Button
+			if (gui.pick_node(upgrade3,action.x,action.y)  and coinsNum >= 10000) then
+				color.x, color.y, color.z = 0.8 , 0.8, 0.8
+				scale.x = .9
+				scale.y = .9
+				gui.set_color(upgrade3, color)
+				gui.set_scale(upgrade3, scale)
+			end
+		end
+		
+		if (action.released == true) then --when left click is released
+			
+			--Coin
+			if (gui.pick_node(coin,action.x,action.y)) then
+				coinsNum = coinsNum + equipmentScore + 1
+				color.x, color.y, color.z = 1, 1, 1
+				scale.x, scale.y = 1.5, 1.5
+				gui.set_color(coin, color)
+				gui.set_scale(coin, scale)
+				gui.play_particlefx(coinfx, emitter_state_change)
+			end
+			
+			--Menu Button
+			if (gui.pick_node(menu,action.x,action.y)) then
+				color.x, color.y, color.z = 1, 1, 1
+				scale.x = 1
+				scale.y = 1
+				gui.set_color(menu, color)
+				gui.set_scale(menu, scale)
+				msg.post("menu UI","Menu pressed")
+				--go.set("Play Screen","tint.w", .2) 
+				msg.post(".","release_input_focus")
+				msg.post(".","disable")
+			end
+			
+			--Crew Upgrade Button
+			if (gui.pick_node(upgrade1,action.x,action.y) and coinsNum >= 100) then
+				color.x, color.y, color.z = 1, 1, 1
+				scale.x = 1
+				scale.y = 1
+				gui.set_color(upgrade1, color)
+				gui.set_scale(upgrade1, scale)
+				crewMembers = crewMembers + 1
+				coinsNum = coinsNum - 100
+			end
+			
+			--Equipment Upgrade Button
+			if (gui.pick_node(upgrade2,action.x,action.y) and coinsNum >= 500) then
+				color.x, color.y, color.z = 1, 1, 1
+				scale.x = 1
+				scale.y = 1
+				gui.set_color(upgrade2, color)
+				gui.set_scale(upgrade2, scale)
+				equipmentScore = equipmentScore + 1
+				coinsNum = coinsNum - 500
+			end
+			
+			--Equipment Upgrade Button
+			if (gui.pick_node(upgrade3,action.x,action.y) and coinsNum >= 10000) then
+				color.x, color.y, color.z = 1, 1, 1
+				scale.x = 1
+				scale.y = 1
+				gui.set_color(upgrade3, color)
+				gui.set_scale(upgrade3, scale)
+				pirateKings = pirateKings + 1
+				coinsNum = coinsNum - 10000
+				winString = "Congrats!!!"
+				gui.set_text(winText, winString)
+				
+			end
+		end
+	end
+end
+
+--Coin clicking fx. Something with the game engine crashes if you click really fast.
+local function emitter_state_change(self, node, emitter, state)
+  if emitter == hash("exhaust") and state == gui.EMITTER_STATE_POSTSPAWN then
+    -- exhaust is done spawning particles...
+  end
+end
+  
+function on_reload(self)
+	-- Add input-handling code here
+	-- Remove this function if not needed
+end
